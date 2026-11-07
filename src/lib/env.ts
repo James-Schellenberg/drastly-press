@@ -1,0 +1,31 @@
+function required(name: string): string {
+  const value = process.env[name];
+  if (!value) {
+    throw new Error(`Missing required environment variable: ${name}`);
+  }
+  return value;
+}
+
+export function isDatabaseConfigured(): boolean {
+  return Boolean(process.env.DATABASE_URL);
+}
+
+export function getDatabaseUrl(): string {
+  return required("DATABASE_URL");
+}
+
+export function isStripeConfigured(): boolean {
+  return Boolean(process.env.STRIPE_SECRET_KEY);
+}
+
+export function getStripeSecretKey(): string {
+  return required("STRIPE_SECRET_KEY");
+}
+
+export function getStripeWebhookSecret(): string {
+  return required("STRIPE_WEBHOOK_SECRET");
+}
+
+export function getAppUrl(): string {
+  return process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+}

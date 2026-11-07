@@ -1,0 +1,61 @@
+.frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--ds-border-hairline);
+}
+
+.frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: rgb(0 0 0 / 10%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 450ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.frame:hover::before {
+  opacity: 1;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transition: opacity 450ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.layer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.primary {
+  opacity: 1;
+}
+
+.secondary {
+  opacity: 0;
+}
+
+.frame:hover .primary {
+  opacity: 0;
+}
+
+.frame:hover .secondary {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame::before {
+    transition: none;
+  }
+
+  .layer {
+    transition: none;
+  }
+}
