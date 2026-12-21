@@ -22,6 +22,7 @@
 }
 
 :root {
+  --font-serif: "EB Garamond", ui-serif, Georgia, "Times New Roman", serif;
   --site-width: 53.125rem; /* 850px — desktop column */
   --nav-width: 48.4375rem; /* 775px — desktop menu rail */
   --site-gutter: 1.5rem; /* 24px — mobile side padding */
@@ -166,6 +167,21 @@
     height: 2rem;
     width: 2rem;
     background-color: var(--ds-type-ink);
+    mask-image: url("/brand/ds-icon.png");
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    -webkit-mask-image: url("/brand/ds-icon.png");
+    -webkit-mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+  }
+
+  .ds-band-mark {
+    display: block;
+    height: var(--ds-band-logo-h);
+    width: var(--ds-band-logo-h);
+    background-color: var(--color-cream);
     mask-image: url("/brand/ds-icon.png");
     mask-size: contain;
     mask-repeat: no-repeat;

@@ -1,7 +1,6 @@
 "use client";
 
 import { useCart } from "@/context/CartContext";
-import { AnchorOrLink } from "@/components/ui/AnchorOrLink";
 
 const linkClass =
   "ds-mini-on-paper text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink/25";
@@ -22,11 +21,6 @@ export function FooterPersonalColumn() {
           >
             Held Selections ({count})
           </button>
-        </li>
-        <li>
-          <AnchorOrLink href="/account" className={linkClass}>
-            My Account
-          </AnchorOrLink>
         </li>
       </ul>
     </div>

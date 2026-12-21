@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { HomeChapterHeading } from "@/components/home/HomeChapterHeading";
-import { HomePersonalChapter } from "@/components/home/HomePersonalChapter";
 import { chapterLinks, homeChapterBrand } from "@/data/homeContent";
 
 type HomeChapterNavProps = {
@@ -11,7 +10,7 @@ export function HomeChapterNav({ embedded = false }: HomeChapterNavProps) {
   const inner = (
     <>
       <h2 id="pillars-heading" className="sr-only">
-        Explore the Studio
+        Explore
       </h2>
       <nav aria-label="Site chapters">
         <ul className="divide-y divide-ink/10">
@@ -41,7 +40,6 @@ export function HomeChapterNav({ embedded = false }: HomeChapterNavProps) {
               </Link>
             </li>
           ))}
-          <HomePersonalChapter />
         </ul>
       </nav>
     </>

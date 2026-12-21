@@ -37,6 +37,17 @@ export type ContactInquiryTopicId = keyof typeof contactInquiryTopics;
 
 export const contactInquiryOptions = Object.values(contactInquiryTopics);
 
+/** Topics shown on the public drop. Trade and warehouse topics stay in the data for later. */
+export const publicContactTopicIds = [
+  "general",
+  "events",
+  "media",
+] as const satisfies readonly ContactInquiryTopicId[];
+
+export const publicContactInquiryOptions = publicContactTopicIds.map(
+  (id) => contactInquiryTopics[id],
+);
+
 const topicIds = new Set<string>(Object.keys(contactInquiryTopics));
 
 export function resolveContactTopic(

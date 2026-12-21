@@ -1,14 +1,9 @@
-import { contactHref } from "@/data/contactInquiries";
-
 export const homeTagline =
   "a literary house for those who live through language";
 
 export const navLinks = [
-  { href: "/", label: "The Studio" },
-  { href: "/collection", label: "The Collection" },
-  { href: "/library", label: "The Library" },
-  { href: "/press", label: "The Press" },
-  { href: "/desk", label: "The Desk" },
+  { href: "/", label: "Home" },
+  { href: "/shop", label: "Shop" },
 ] as const;
 
 export const footerConnectLinks = [
@@ -20,64 +15,24 @@ export const footerConnectLinks = [
     href: "https://instagram.com/drastly.studio",
     label: "Instagram",
   },
-  {
-    href: contactHref("events"),
-    label: "Events",
-  },
-  {
-    href: contactHref("general"),
-    label: "Contact Us",
-  },
 ] as const;
 
 export const footerExploreLinks = [
-  { href: "/word", label: "The Word" },
-  { href: "/collection", label: "The Collection" },
-  { href: "/library", label: "The Library" },
-  { href: "/press", label: "The Press" },
-  { href: "/desk", label: "The Desk" },
-] as const;
-
-export const footerPartnerLinks = [
-  {
-    href: "/retail-inquiries",
-    label: "Retail Inquiries",
-  },
-  {
-    href: "/distributor-application",
-    label: "Become a Distributor",
-  },
-  {
-    href: "/vendor-dashboard",
-    label: "Vendor Dashboard",
-  },
-  {
-    href: contactHref("collaborations"),
-    label: "Collaborate With Us",
-  },
-  {
-    href: contactHref("media"),
-    label: "Press / Media Kit",
-  },
+  { href: "/shop", label: "Shop" },
 ] as const;
 
 export const homeChapterBrand = "Drastly";
 
 export const chapterLinks = [
   {
-    href: "/word",
+    href: "#definition",
     title: "Definition",
-    line: "discover the language and lore behind drastly and tread the path of finding the perfect word",
+    line: "the word drastly, named plainly, before the book",
   },
   {
-    href: "/collection",
-    title: "Literary Curios",
-    line: "browse the curated collection of collectible objects and tools for various correspondence",
-  },
-  {
-    href: "/library/drastly-paperback",
-    title: "Inaugural Work",
-    line: "collect the printed works that shaped the studio and explore the words behind the world",
+    href: "/shop",
+    title: "The Shop",
+    line: "the paperback, the bundles, and the objects from the first preorder",
   },
 ] as const;
 

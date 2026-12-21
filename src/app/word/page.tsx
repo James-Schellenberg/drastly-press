@@ -1,21 +1,19 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { SitePageChrome } from "@/components/layout/SitePageChrome";
-import { DeskSignupBlock } from "@/components/desk/DeskSignupBlock";
 import { WordDefinitionBlock } from "@/components/word/WordDefinitionBlock";
-import { ESSAY_SLUG } from "@/data/essayContent";
 
 export const metadata: Metadata = {
   title: "The Word",
   description:
-    "drastly — defined. Brand lore and the threshold to Searching for the Perfect Word.",
+    "drastly — defined. A short entry, and the threshold to the book.",
 };
 
 export default function WordPage() {
   return (
     <SitePageChrome>
       <article>
-        <div className="ds-site-box pb-12 pt-12 min-[850px]:pb-16 min-[850px]:pt-14">
+        <div className="ds-site-box pb-16 pt-12 min-[850px]:pb-20 min-[850px]:pt-14">
           <p className="ds-chrome ds-chrome-on-paper text-center">The Word</p>
 
           <WordDefinitionBlock primaryOnly className="mt-14" />
@@ -27,36 +25,14 @@ export default function WordPage() {
               feeling outgrows the sentence you were given.
             </p>
             <p className="ds-paragraph">
-              This page is lore, not the catalog. If you came from the Library
-              looking to read,{" "}
-              <Link href={`/library/${ESSAY_SLUG}`} className="ds-link">
-                go straight to the essay
+              The thing you can hold is the book.{" "}
+              <Link href="/book" className="ds-link">
+                See the paperback
               </Link>
               .
             </p>
           </div>
         </div>
-
-        <section className="border-t border-ink/8">
-          <div className="ds-site-box py-12 min-[850px]:py-16">
-            <p className="ds-chrome ds-chrome-on-paper">
-              Searching for the perfect word
-            </p>
-            <p className="ds-paragraph mx-auto mt-6 max-w-lg">
-              The opening essay of the house—definition-forward, written before
-              the book and the objects. Always free on The Desk; not a product
-              page, but a piece you keep.
-            </p>
-            <div className="mx-auto mt-10 max-w-xl">
-              <DeskSignupBlock
-                idPrefix="word-essay"
-                heading="Get the essay"
-                description="Join The Desk with your email. We'll send Searching for the Perfect Word and occasional selected writing—nothing noisy."
-                submitLabel="Join The Desk"
-              />
-            </div>
-          </div>
-        </section>
       </article>
     </SitePageChrome>
   );

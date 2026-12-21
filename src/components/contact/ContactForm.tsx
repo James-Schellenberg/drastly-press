@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import {
-  contactInquiryOptions,
+  publicContactInquiryOptions,
   type ContactInquiryTopicId,
 } from "@/data/contactInquiries";
 
@@ -14,7 +14,12 @@ const inputClass =
   "ds-ui min-h-11 w-full border border-ink/12 bg-parchment px-4 py-2.5 placeholder:text-muted/55 focus:border-ink/25 focus:outline-none focus:ring-1 focus:ring-ink/15";
 
 export function ContactForm({ defaultTopic }: Props) {
-  const [topic, setTopic] = useState<ContactInquiryTopicId>(defaultTopic);
+  const visibleTopic = publicContactInquiryOptions.some(
+    (option) => option.id === defaultTopic,
+  )
+    ? defaultTopic
+    : "general";
+  const [topic, setTopic] = useState<ContactInquiryTopicId>(visibleTopic);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [organization, setOrganization] = useState("");
@@ -101,7 +106,7 @@ export function ContactForm({ defaultTopic }: Props) {
           className={`${inputClass} mt-3`}
           required
         >
-          {contactInquiryOptions.map((option) => (
+          {publicContactInquiryOptions.map((option) => (
             <option key={option.id} value={option.id}>
               {option.label}
             </option>

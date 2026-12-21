@@ -2,17 +2,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SitePageChrome } from "@/components/layout/SitePageChrome";
 import { StorefrontOfferDetail } from "@/components/storefront/StorefrontOfferDetail";
-import {
-  getPrimaryStorefrontOffers,
-  getStorefrontOffer,
-} from "@/data/storefront";
+import { getStorefrontOffer, storefrontOffers } from "@/data/storefront";
 
 type Props = {
   params: Promise<{ slug: string }>;
 };
 
 export function generateStaticParams() {
-  return getPrimaryStorefrontOffers().map((o) => ({ slug: o.slug }));
+  return storefrontOffers.map((o) => ({ slug: o.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -28,14 +25,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ShopOfferPage({ params }: Props) {
   const { slug } = await params;
   const offer = getStorefrontOffer(slug);
-  if (!offer || !offer.isPrimary) notFound();
+  if (!offer) notFound();
 
   return (
     <SitePageChrome>
       <div className="ds-type-tight-paragraph">
         <StorefrontOfferDetail
           offer={offer}
-          breadcrumb={{ href: "/collection", label: "The Collection" }}
+          breadcrumb={{ href: "/shop", label: "Shop" }}
         />
       </div>
     </SitePageChrome>

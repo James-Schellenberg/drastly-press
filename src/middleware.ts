@@ -1,6 +1,17 @@
-import { clerkMiddleware } from "@clerk/nextjs/server";
+import { NextResponse } from "next/server";
+import type { NextFetchEvent, NextRequest } from "next/server";
 
-export default clerkMiddleware();
+export default async function middleware(
+  request: NextRequest,
+  event: NextFetchEvent,
+) {
+  if (process.env.DEV_LIGHTWEIGHT === "1") {
+    return NextResponse.next();
+  }
+  const { clerkMiddleware } = await import("@clerk/nextjs/server");
+  const handler = clerkMiddleware();
+  return handler(request, event);
+}
 
 export const config = {
   matcher: [
