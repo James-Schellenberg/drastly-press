@@ -21,7 +21,7 @@ export function EmailSignupSection() {
           name: "Drastly teaser signup",
           email: email.trim(),
           message: "Notify me about Drastly Press.",
-          sourcePath: "/",
+          sourcePath: `${window.location.host}${window.location.pathname}`,
         }),
       });
 
@@ -39,7 +39,11 @@ export function EmailSignupSection() {
 
   if (status === "success") {
     return (
-      <p className="ds-paragraph-muted mt-10 text-center" role="status">
+      <p
+        className="ds-paragraph-muted mt-10 text-center"
+        style={{ color: "var(--ds-type-chrome-dark)" }}
+        role="status"
+      >
         You’re on the list.
       </p>
     );
@@ -49,7 +53,7 @@ export function EmailSignupSection() {
     <div className="mt-10">
       <form
         onSubmit={handleSubmit}
-        className="flex flex-col gap-3 min-[850px]:flex-row min-[850px]:items-stretch min-[850px]:justify-center min-[850px]:gap-0"
+        className="flex flex-col gap-3"
       >
         <label htmlFor="email" className="sr-only">
           Email address
@@ -63,19 +67,27 @@ export function EmailSignupSection() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           disabled={status === "submitting"}
-          className="ds-ui min-h-11 w-full border border-ink/12 bg-cream/85 px-4 py-2.5 placeholder:text-muted/55 focus:border-ink/25 focus:outline-none focus:ring-1 focus:ring-ink/15 min-[850px]:max-w-xs min-[850px]:rounded-l-sm min-[850px]:rounded-r-none min-[850px]:border-r-0"
+          className="ds-ui min-h-11 w-full border border-ink/12 bg-cream/85 px-4 py-2.5 placeholder:text-muted focus:border-ink/25 focus:outline-none focus:ring-1 focus:ring-ink/15"
           required
         />
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="ds-button min-h-11 border border-ink/20 bg-transparent px-6 py-2.5 transition-all duration-300 hover:border-ink/40 hover:bg-ink/[0.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink/25 disabled:opacity-50 min-[850px]:rounded-l-none min-[850px]:rounded-r-sm min-[850px]:border-l-0"
+          className="ds-button min-h-11 border border-cream/40 bg-transparent px-6 py-2.5 transition-all duration-300 hover:border-cream/70 hover:bg-cream/[0.06] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream/40 disabled:opacity-50"
+          style={{ color: "var(--color-cream)" }}
         >
           Be the first to know
         </button>
       </form>
+      <p
+        className="ds-mini-on-dark mt-3 text-center italic"
+        style={{ color: "var(--ds-type-chrome-dark)" }}
+      >
+        By submitting this form, you agree to receive email communications from
+        Drastly Press.
+      </p>
       {status === "error" ? (
-        <p className="ds-mini mt-3 text-center" role="alert">
+        <p className="ds-mini-on-dark mt-3 text-center" role="alert">
           Something went wrong. Please try again.
         </p>
       ) : null}
