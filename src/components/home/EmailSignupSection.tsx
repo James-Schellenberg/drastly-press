@@ -40,7 +40,7 @@ export function EmailSignupSection() {
   if (status === "success") {
     return (
       <p
-        className="ds-paragraph-muted mt-10 text-center"
+        className="ds-paragraph-muted text-center"
         style={{ color: "var(--ds-type-chrome-dark)" }}
         role="status"
       >
@@ -50,7 +50,14 @@ export function EmailSignupSection() {
   }
 
   return (
-    <div className="mt-10">
+    <div>
+      <p
+        className="ds-paragraph-muted"
+        style={{ color: "var(--ds-type-chrome-dark)" }}
+      >
+        New chapters to unfold
+      </p>
+      <div className="mt-10">
       <form
         onSubmit={handleSubmit}
         className="flex flex-col gap-3"
@@ -83,14 +90,16 @@ export function EmailSignupSection() {
         className="ds-mini-on-dark mt-3 text-center italic"
         style={{ color: "var(--ds-type-chrome-dark)" }}
       >
-        By submitting this form, you agree to receive email communications from
-        Drastly Press.
+        By submitting this form, you agree to receive
+        <br className="min-[850px]:hidden" /> email communications from Drastly
+        Press.
       </p>
       {status === "error" ? (
         <p className="ds-mini-on-dark mt-3 text-center" role="alert">
           Something went wrong. Please try again.
         </p>
       ) : null}
+      </div>
     </div>
   );
 }

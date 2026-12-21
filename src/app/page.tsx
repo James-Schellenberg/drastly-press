@@ -5,28 +5,25 @@ import { TeaserHero } from "@/components/home/TeaserHero";
 
 export default function HomePage() {
   return (
-    <div className="relative flex min-h-screen flex-col">
-      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-charcoal" aria-hidden>
+    <div className="relative flex min-h-dvh flex-col bg-charcoal">
+      <div className="ds-teaser-bg pointer-events-none" aria-hidden>
         <TeaserBackgroundVideo />
-        <div className="absolute inset-0 bg-charcoal/60 mix-blend-multiply" />
+        <div className="ds-teaser-wash absolute inset-0" />
       </div>
       <main
         id="main"
-        className="flex flex-1 -translate-y-4 flex-col items-center justify-center px-[var(--site-gutter)] py-16 text-center"
+        className="relative z-10 flex flex-1 -translate-y-4 flex-col items-center justify-center px-[var(--site-gutter)] py-16 text-center"
       >
         <TeaserHero />
-        <p
-          className="ds-paragraph-muted mt-12"
-          style={{ color: "var(--ds-type-chrome-dark)" }}
-        >
-          New chapters to unfold
-        </p>
-        <div className="w-full max-w-md">
+        <div className="mt-12 w-full max-w-md translate-y-[3vh]">
           <EmailSignupSection />
         </div>
       </main>
 
-      <footer className="flex flex-col items-center px-[var(--site-gutter)] pb-10 pt-4 min-[850px]:pb-12">
+      <footer
+        className="relative z-10 flex flex-col items-center px-[var(--site-gutter)] pb-[calc(3.5rem+env(safe-area-inset-bottom,0px))] pt-4 min-[850px]:pb-12"
+        style={{ transform: "translateY(-4px)" }}
+      >
         <Image
           src="/brand/drastly-press-logo.png"
           alt="Drastly Press"

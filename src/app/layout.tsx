@@ -1,14 +1,46 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { AppProviders } from "@/components/providers/AppProviders";
 import "./globals.css";
 
+const siteUrl = "https://drastly.press";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#2f2c2a",
+};
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Drastly Press",
     template: "%s · Drastly Press",
   },
   description:
     "Drastly Press — books and objects from the house, open for preorder.",
+  openGraph: {
+    title: "Drastly Press",
+    description: "New chapters to unfold.",
+    url: siteUrl,
+    siteName: "Drastly Press",
+    images: [
+      {
+        url: "/brand/og-teaser.jpg?v=teaser",
+        width: 1200,
+        height: 630,
+        alt: "Drastly Press",
+        type: "image/jpeg",
+      },
+    ],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Drastly Press",
+    description: "New chapters to unfold.",
+    images: ["/brand/og-teaser.jpg?v=teaser"],
+  },
 };
 
 export default function RootLayout({
@@ -26,7 +58,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="relative min-h-screen text-ink antialiased">
+      <body className="relative min-h-dvh bg-charcoal text-ink antialiased">
         <AppProviders>{children}</AppProviders>
       </body>
     </html>
