@@ -3,8 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 
 const PLAYBACK_RATE = 0.9;
-const MEDIA_CLASS =
-  "absolute inset-0 h-full w-full scale-110 object-cover object-center blur-[20px] min-[850px]:origin-top min-[850px]:object-[center_20%]";
 
 export function TeaserBackgroundVideo() {
   const ref = useRef<HTMLVideoElement>(null);
@@ -72,11 +70,12 @@ export function TeaserBackgroundVideo() {
       <img
         src="/video/flower-petals.jpg"
         alt=""
-        className={MEDIA_CLASS}
+        className="ds-teaser-media"
+        decoding="async"
       />
       <video
         ref={ref}
-        className={`${MEDIA_CLASS} transition-opacity duration-500 ${
+        className={`ds-teaser-media transition-opacity duration-500 ${
           playing ? "opacity-100" : "opacity-0"
         }`}
         autoPlay

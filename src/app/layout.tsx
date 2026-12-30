@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     siteName: "Drastly Press",
     images: [
       {
-        url: "/brand/og-teaser.jpg?v=teaser",
+        url: "/brand/og-teaser.jpg?v=teaser2",
         width: 1200,
         height: 630,
         alt: "Drastly Press",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Drastly Press",
     description: "New chapters to unfold.",
-    images: ["/brand/og-teaser.jpg?v=teaser"],
+    images: ["/brand/og-teaser.jpg?v=teaser2"],
   },
 };
 

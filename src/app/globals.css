@@ -736,10 +736,35 @@
     bottom: calc(-1 * env(safe-area-inset-bottom, 0px));
     left: calc(-1 * env(safe-area-inset-left, 0px));
     z-index: 0;
-    overflow: hidden;
-    background-color: var(--color-charcoal);
+    min-width: 100%;
+    min-height: 100%;
+    min-height: 100dvh;
     min-height: 100lvh;
     min-height: -webkit-fill-available;
+    overflow: hidden;
+    background-color: var(--color-charcoal);
+  }
+
+  /* Oversize with transform so blur never reveals charcoal edges.
+     Prefer transform over Tailwind's CSS `scale` property for older WebViews. */
+  .ds-teaser-media {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 125%;
+    height: 125%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center center;
+    transform: translate(-50%, -50%);
+    filter: blur(20px);
+    -webkit-filter: blur(20px);
+  }
+
+  @media (min-width: 850px) {
+    .ds-teaser-media {
+      object-position: center 20%;
+    }
   }
 
   .ds-teaser-wash {
